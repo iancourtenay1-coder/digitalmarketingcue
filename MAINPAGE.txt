@@ -1,0 +1,298 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { 
+  TrendingUp, 
+  ShieldCheck, 
+  Zap, 
+  Users, 
+  MousePointer2, 
+  CreditCard, 
+  ArrowRight,
+  Star,
+  CheckCircle2,
+  Clock
+} from 'lucide-react';
+
+const App = () => {
+  const [visitorCount, setVisitorCount] = useState(12405);
+  const [activeViewers, setActiveViewers] = useState(42);
+  const [showPayModal, setShowPayModal] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  // Simulate real-time interaction
+  useEffect(() => {
+    const interval = setInterval(() => {
+      // Small fluctuations in active viewers to look real
+      setActiveViewers(prev => Math.max(12, prev + (Math.floor(Math.random() * 5) - 2)));
+      // Increment total visitors slowly
+      setVisitorCount(prev => prev + 1);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const products = [
+    {
+      id: 1,
+      name: "AI Content Architect Pro",
+      category: "SaaS / AI",
+      price: "49.99",
+      commission: "30% Recurring",
+      description: "The #1 trending AI tool for 2026. Automates full-stack content creation.",
+      rating: 4.9,
+      tags: ["High Commission", "Subscription"]
+    },
+    {
+      id: 2,
+      name: "Quantum Ledger Masterclass",
+      category: "Finance",
+      price: "299.00",
+      commission: "40% One-time",
+      description: "Deep dive into 2026 financial markets and digital asset management.",
+      rating: 4.8,
+      tags: ["High Ticket"]
+    },
+    {
+      id: 3,
+      name: "CloudFlow Productivity Suite",
+      category: "Software",
+      price: "19.99/mo",
+      commission: "50% First Month",
+      description: "Unified workspace for remote teams. Highest conversion rate this quarter.",
+      rating: 4.7,
+      tags: ["Trending", "Subscription"]
+    }
+  ];
+
+  const handleSubscribe = (product) => {
+    setSelectedProduct(product);
+    setShowPayModal(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="bg-blue-600 p-2 rounded-lg">
+              <Zap className="text-white w-5 h-5" />
+            </div>
+            <span className="font-bold text-xl tracking-tight">DIGIHUB <span className="text-blue-600">PRO</span></span>
+          </div>
+          <div className="hidden md:flex gap-8 font-medium text-slate-600">
+            <a href="#" className="hover:text-blue-600 transition">Trending</a>
+            <a href="#" className="hover:text-blue-600 transition">Categories</a>
+            <a href="#" className="hover:text-blue-600 transition">Memberships</a>
+          </div>
+          <button className="bg-slate-900 text-white px-5 py-2 rounded-full font-medium hover:bg-slate-800 transition">
+            Get Started
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <header className="relative py-20 overflow-hidden bg-white">
+        <div className="max-w-7xl mx-auto px-4 relative z-10 text-center">
+          <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 animate-bounce">
+            <Users className="w-4 h-4" />
+            <span>{activeViewers} users currently browsing live</span>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+            Promote the Future of <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Digital Assets</span>
+          </h1>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto mb-10">
+            Access the highest-paying digital products, subscription services, and AI tools in 2026. Earn recurring commissions on every transaction.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <button className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-blue-200 hover:bg-blue-700 transition flex items-center justify-center gap-2">
+              Browse Trending <ArrowRight className="w-5 h-5" />
+            </button>
+            <button className="bg-white border-2 border-slate-200 px-8 py-4 rounded-xl font-bold text-lg hover:border-slate-300 transition">
+              How it Works
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Trending Products Grid */}
+      <section className="py-20 max-w-7xl mx-auto px-4">
+        <div className="flex items-center justify-between mb-12">
+          <div>
+            <h2 className="text-3xl font-bold mb-2 flex items-center gap-2">
+              <TrendingUp className="text-blue-600" /> Hot This Week
+            </h2>
+            <p className="text-slate-500">The most profitable products based on real-time conversions.</p>
+          </div>
+          <div className="text-right">
+            <div className="text-sm font-bold text-green-600 bg-green-50 px-3 py-1 rounded-md inline-block uppercase tracking-wider">
+              Updated Live
+            </div>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {products.map((product) => (
+            <div key={product.id} className="group bg-white rounded-3xl border border-slate-200 p-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+              <div className="h-48 bg-slate-100 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden">
+                <div className="absolute top-3 right-3 flex gap-2">
+                  {product.tags.map(tag => (
+                    <span key={tag} className="bg-white/90 backdrop-blur px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-tighter">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <Zap className="w-12 h-12 text-slate-300 group-hover:text-blue-500 transition-colors" />
+              </div>
+              <div className="flex items-center gap-1 mb-2 text-amber-400">
+                <Star className="w-4 h-4 fill-current" />
+                <span className="text-sm font-bold text-slate-700">{product.rating}</span>
+                <span className="text-xs text-slate-400 ml-1">(2.1k reviews)</span>
+              </div>
+              <h3 className="text-xl font-bold mb-2 group-hover:text-blue-600 transition-colors">{product.name}</h3>
+              <p className="text-slate-500 text-sm mb-6 leading-relaxed">
+                {product.description}
+              </p>
+              <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl mb-6">
+                <div>
+                  <div className="text-xs text-slate-400 font-semibold uppercase">Commission</div>
+                  <div className="text-lg font-bold text-green-600">{product.commission}</div>
+                </div>
+                <div className="text-right">
+                  <div className="text-xs text-slate-400 font-semibold uppercase">Price</div>
+                  <div className="text-lg font-bold">${product.price}</div>
+                </div>
+              </div>
+              <button 
+                onClick={() => handleSubscribe(product)}
+                className="w-full bg-slate-900 text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition-all flex items-center justify-center gap-2"
+              >
+                <MousePointer2 className="w-4 h-4" /> Get Access Now
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Subscription/Membership Section */}
+      <section className="py-20 bg-slate-900 text-white rounded-[3rem] mx-4 mb-20 overflow-hidden relative">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-4xl font-bold mb-6">VIP Partner Program</h2>
+          <p className="text-slate-400 mb-10 text-lg">
+            Subscribe to our premium catalog for early access to product launches, double commission rates, and professional marketing kits.
+          </p>
+          <div className="grid md:grid-cols-2 gap-8 text-left">
+            <div className="border border-slate-700 p-8 rounded-3xl bg-slate-800/50">
+              <h3 className="text-2xl font-bold mb-4">Starter Access</h3>
+              <p className="text-4xl font-extrabold mb-6">$0 <span className="text-lg font-normal text-slate-400">/mo</span></p>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-center gap-2"><CheckCircle2 className="text-blue-400 w-5 h-5" /> Standard Commissions</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="text-blue-400 w-5 h-5" /> Basic Analytics</li>
+                <li className="flex items-center gap-2 text-slate-500"><CheckCircle2 className="w-5 h-5" /> VIP Support</li>
+              </ul>
+              <button className="w-full border border-slate-600 py-3 rounded-xl font-bold hover:bg-slate-700 transition">Active</button>
+            </div>
+            <div className="border-2 border-blue-500 p-8 rounded-3xl bg-blue-500/10 relative overflow-hidden">
+              <div className="absolute -right-4 -top-4 bg-blue-500 text-white px-8 py-2 rotate-45 text-xs font-bold uppercase">Best Value</div>
+              <h3 className="text-2xl font-bold mb-4">Elite Partner</h3>
+              <p className="text-4xl font-extrabold mb-6">$29 <span className="text-lg font-normal text-slate-400">/mo</span></p>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-center gap-2"><CheckCircle2 className="text-blue-400 w-5 h-5" /> Double Commissions</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="text-blue-400 w-5 h-5" /> 24/7 Priority Support</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="text-blue-400 w-5 h-5" /> Exclusive AI Product Vault</li>
+              </ul>
+              <button 
+                onClick={() => handleSubscribe({ name: "Elite Partner Subscription", price: "29.00" })}
+                className="w-full bg-blue-600 py-3 rounded-xl font-bold hover:bg-blue-500 transition shadow-lg shadow-blue-900/40"
+              >
+                Subscribe with PayPal
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Payment Modal (Simulation) */}
+      {showPayModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={() => setShowPayModal(false)}></div>
+          <div className="relative bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl animate-in fade-in zoom-in duration-300">
+            <h2 className="text-2xl font-bold mb-2">Secure Checkout</h2>
+            <p className="text-slate-500 mb-6">Purchasing: <span className="font-semibold text-slate-900">{selectedProduct?.name}</span></p>
+            
+            <div className="space-y-4 mb-8">
+              <div className="flex justify-between font-bold text-lg p-4 bg-slate-50 rounded-2xl">
+                <span>Total Due</span>
+                <span>${selectedProduct?.price}</span>
+              </div>
+              
+              {/* PayPal Button Mockup */}
+              <button className="w-full bg-[#ffc439] hover:bg-[#f4bb31] text-slate-900 py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition shadow-md">
+                <CreditCard className="w-5 h-5" /> PayPal
+              </button>
+              <button className="w-full bg-black text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition">
+                Debit or Credit Card
+              </button>
+            </div>
+            
+            <p className="text-[10px] text-center text-slate-400 uppercase tracking-widest">
+              Secure 256-bit SSL Encrypted Transaction
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Footer & Visitor Counter */}
+      <footer className="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid md:grid-cols-4 gap-12 mb-12">
+            <div className="col-span-2">
+              <div className="flex items-center gap-2 mb-6">
+                <div className="bg-blue-600 p-2 rounded-lg">
+                  <Zap className="text-white w-5 h-5" />
+                </div>
+                <span className="font-bold text-xl tracking-tight uppercase">DigiHub Pro</span>
+              </div>
+              <p className="text-slate-500 max-w-sm mb-6">
+                The world's leading marketplace for high-commission digital products. Empowering thousands of affiliates worldwide since 2024.
+              </p>
+              <div className="flex gap-4">
+                <div className="bg-slate-100 p-2 rounded-full hover:bg-blue-50 transition cursor-pointer"><ShieldCheck className="w-5 h-5 text-slate-600" /></div>
+                <div className="bg-slate-100 p-2 rounded-full hover:bg-blue-50 transition cursor-pointer"><Clock className="w-5 h-5 text-slate-600" /></div>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-bold mb-6">Resources</h4>
+              <ul className="space-y-4 text-slate-500 font-medium">
+                <li><a href="#" className="hover:text-blue-600 transition">Affiliate Guide</a></li>
+                <li><a href="#" className="hover:text-blue-600 transition">Product Reviews</a></li>
+                <li><a href="#" className="hover:text-blue-600 transition">Income Reports</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-bold mb-6">Company</h4>
+              <ul className="space-y-4 text-slate-500 font-medium">
+                <li><a href="#" className="hover:text-blue-600 transition">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-blue-600 transition">Terms of Service</a></li>
+                <li><a href="#" className="hover:text-blue-600 transition">Support Center</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          {/* VISITOR COUNTER */}
+          <div className="border-t border-slate-100 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-slate-400 text-sm">© 2026 DigiHub Pro. All rights reserved.</p>
+            <div className="bg-slate-900 text-white px-6 py-2 rounded-full flex items-center gap-4 text-sm font-mono shadow-xl shadow-slate-200">
+              <span className="flex items-center gap-2 text-blue-400">
+                <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse" />
+                TOTAL VISITORS:
+              </span>
+              <span className="font-bold tracking-widest">{visitorCount.toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
